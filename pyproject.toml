@@ -16,7 +16,7 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    'aiogram>=3.25.0',
+    'aiogram>=3.33.0',
     'sqlalchemy[asyncio]>=2.0.46',
     'pydantic>=2.12.5',
     'pydantic-settings>=2.13.0',
