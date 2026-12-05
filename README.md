@@ -46,6 +46,22 @@ WEBAPP_PORT=8000
 - Run migrations: `DATABASE_URL=... uv run alembic upgrade head`
 - Create new migration: `DATABASE_URL=... uv run alembic revision --autogenerate -m "message"`
 
+### Sentry
+
+Sentry runs only in production when the corresponding bot/webapp DSN is set.
+SDK 3 reports error logs as issues and INFO+ logs as breadcrumbs; the separate
+Sentry Logs stream remains disabled. Data collection explicitly retains the
+SDK 2 privacy policy, including scrubbing sensitive local variables.
+
+Tracing stays at 100%. Profiles are collected while traces are active via
+`profile_session_sample_rate=1.0` and `profile_lifecycle="trace"`.
+SDK 3 streams individual spans and uses continuous profiles instead of the old
+transaction/profile format; searches based on old span operation names may need
+updating. See the [SDK migration guide](https://docs.sentry.io/platforms/python/migration/2.x-to-3.x/).
+
+Offline reporting checks (no database or Sentry connection required):
+`uv run python -m unittest discover -s tests -p test_sentry_config.py -v`.
+
 ### Run
 - Run bot (polling): `uv run bot-run` (requires Redis)
 - Run webapp (directly on VPS): `uv run webapp-run`
